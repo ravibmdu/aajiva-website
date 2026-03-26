@@ -1,0 +1,149 @@
+<!-- ═══════════════════════════════════════════
+   SECTION 2 — Shop By Category
+   Pure Tailwind CSS (CDN)
+═══════════════════════════════════════════ -->
+
+<style>
+  /* Section divider lines */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    justify-content: center;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: "";
+    flex: 1;
+    max-width: 200px;
+    height: 1px;
+    background: #ddd5c8;
+  }
+  .section-divider span {
+    color: #b0a494;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* Category card */
+  .cat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+  }
+  .cat-img-wrap {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    position: relative;
+    box-shadow: 0 2px 12px rgba(44, 40, 32, 0.08);
+    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .cat-card:hover .cat-img-wrap {
+    box-shadow: 0 6px 28px rgba(44, 40, 32, 0.12);
+    transform: translateY(-3px);
+  }
+  .cat-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+    background: #e8e0d8;
+  }
+  .cat-card:hover .cat-img-wrap img {
+    transform: scale(1.08);
+  }
+  .cat-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2c2820;
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+  .cat-explore {
+    font-size: 11px;
+    color: #5a524a;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .cat-card:hover .cat-explore {
+    color: #2c2820;
+  }
+
+  /* Grid */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 1024px) {
+    .cat-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  @media (max-width: 860px) {
+    .cat-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 540px) {
+    .cat-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+  }
+
+  /* Extra / fadeUp */
+  .extra {
+    display: none !important;
+  }
+  .extra.show {
+    display: block !important;
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<section class="bg-white px-[clamp(16px,4vw,52px)]">
+  <!-- Heading -->
+  <div class="text-center mb-7">
+    <h2
+      class="font-['Nunito_Sans'] text-[clamp(20px,2.5vw,30px)] font-semibold text-[#2c2820]"
+    >
+      Shop By Category
+    </h2>
+    <div class="section-divider"><span>✦</span></div>
+  </div>
+
+  <!-- Grid (populated by JS) -->
+  <div class="cat-grid" id="catGrid"></div>
+
+  <!-- View More -->
+  <div class="text-center">
+    <button
+      id="btnCat"
+      class="inline-flex items-center gap-2 px-8 py-[11px] bg-[#2c2820] text-white rounded-[30px] text-[12px] font-bold tracking-[1.5px] uppercase mt-7 hover:bg-[#5a524a] hover:-translate-y-px hover:shadow-[0_6px_28px_rgba(44,40,32,0.12)] transition-all"
+    >
+      View More <i class="fa fa-arrow-right"></i>
+    </button>
+  </div>
+</section>

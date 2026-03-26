@@ -1,0 +1,163 @@
+<section class="w-full bg-white px-4 sm:px-6 lg:px-8 py-8 lg:pb-12">
+  <div class="flex flex-col lg:flex-row gap-6 lg:gap-8 max-w-[1100px] mx-auto">
+    <!-- ════ LEFT — Cart Items ════ -->
+    <div class="flex-1 flex flex-col gap-4">
+      <!-- Select All Bar -->
+      <div class="flex items-center justify-between pb-3">
+        <div class="flex items-center gap-2">
+          <input
+            type="checkbox"
+            checked
+            id="selectAll"
+            class="w-4 h-4 accent-[#0B0909] cursor-pointer"
+          />
+          <label
+            for="selectAll"
+            class="text-[12px] sm:text-[13px] font-bold text-[#0B0909] tracking-wide uppercase cursor-pointer"
+          >
+            1 Items Selected
+          </label>
+        </div>
+        <div class="flex items-center gap-1 text-[13px] text-[#5a524a]">
+          <button class="hover:text-[#625353] lg:text-[17px] transition-colors px-2 py-1">
+            Remove
+          </button>
+          <span class="text-[#d1d1d1]">|</span>
+          <button class="hover:text-[#625353] lg:text-[17px] transition-colors px-2 py-1">
+            Move to Wishlist
+          </button>
+        </div>
+      </div>
+
+      <!-- Cart Item Card -->
+      <div class="flex gap-4">
+        <!-- Product Image -->
+        <div
+          class="w-[120px] sm:w-[160px] lg:w-[200px] flex-shrink-0 rounded-2xl overflow-hidden bg-[#e8f5f5]"
+          style="aspect-ratio: 1/1"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=85"
+            alt="Set of 2 Emerald Diamond Rose Gold Ring"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Product Info -->
+        <div class="flex flex-col gap-2 flex-1 py-1">
+          <!-- Name + Qty -->
+          <div class="flex items-start justify-between gap-2">
+            <p
+              class="text-[13px] sm:text-[14px] lg:text-[18px] font-['Nunito_Sans'] text-[#1A1111] leading-snug"
+            >
+              Set of 2 Emerald Diamond Rose Gold Ring
+            </p>
+            <!-- Qty selector -->
+            <div
+              class="flex items-center gap-1 border border-[#d1d1d1] rounded-lg px-2 py-1 flex-shrink-0 cursor-pointer select-none"
+            >
+              <span class="text-[12px] lg:text-[13px] text-[#585050]"
+                >Q: 1</span
+              >
+              <i class="fa fa-chevron-down text-[9px] text-[#5a524a]"></i>
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <span
+              class="text-[16px] sm:text-[18px] lg:text-[28px] font-bold font-['Nunito_Sans'] text-[#1A1111]"
+              >₹ 599</span
+            >
+            <span
+              class="text-[12px] sm:text-[13px] lg:text-[17px] text-[#9b8b7e] line-through"
+              >₹ 699</span
+            >
+            <span
+              class="text-[12px] sm:text-[13px] lg:text-[17px] text-[#DA2929] font-semibold"
+              >(₹100 Off)</span
+            >
+          </div>
+
+          <!-- Weight -->
+          <p
+            class="text-[12px] sm:text-[13px] lg:text-[17px] font-['Nunito_Sans'] text-[#726D6D]"
+          >
+            Weight : 3.801g
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- ════ END LEFT ════ -->
+
+    <!-- ── Vertical Divider (desktop only) ── -->
+    <div class="hidden lg:block w-px bg-[#ede8e2] self-stretch"></div>
+
+    <!-- ════ RIGHT — Price Details ════ -->
+    <div class="w-full lg:w-[300px] flex-shrink-0 flex flex-col gap-3">
+      <!-- Heading -->
+      <p class="text-[13px] sm:text-[14px] font-semibold text-[#0B0909]">
+        Price Details <span class="font-normal text-[#5a524a]">(1 item)</span>
+      </p>
+
+      <!-- Price breakdown -->
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[13px] text-[#0B0909]">Total MRP</span>
+          <span class="text-[13px] text-[#0B0909]">₹699</span>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="text-[13px] text-[#0B0909]">Discount on MRP</span>
+          <span class="text-[13px] text-green-600 font-semibold">- ₹199</span>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="text-[13px] text-[#0B0909]">Platform Fee</span>
+          <span class="text-[13px] text-green-600 font-semibold">Free</span>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="text-[13px] text-[#0B0909]">Coupon Discount</span>
+          <button
+            class="text-[13px] text-orange-500 font-semibold hover:underline transition-colors"
+          >
+            Apply Coupon
+          </button>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <hr class="border-[#ede8e2]" />
+
+      <!-- Total Amount -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[13px] font-bold text-[#0B0909]">Total Amount</span>
+          <span class="text-[13px] font-bold text-[#0B0909]">₹599</span>
+        </div>
+        <p class="text-[11px] text-[#9b8b7e] leading-relaxed">
+          By placing the order ,you agree to aajiva Terms & Conditions and
+          Privacy ploicy
+        </p>
+      </div>
+
+      <!-- Divider -->
+      <hr class="border-[#ede8e2]" />
+
+      <!-- You Save -->
+      <div class="flex items-center justify-between">
+        <span class="text-[13px] text-[#0B0909]">You save</span>
+        <span class="text-[13px] text-green-600 font-semibold">+ ₹ 199</span>
+      </div>
+
+      <!-- Place Order Button -->
+      <button
+        class="w-full bg-[#0B0909] text-white text-[14px] font-[500] py-[14px] rounded-xl hover:bg-[#2c2820] transition-colors mt-1"
+      >
+        Place Order
+      </button>
+    </div>
+  </div>
+</section>

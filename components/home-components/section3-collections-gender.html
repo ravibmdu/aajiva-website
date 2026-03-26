@@ -1,0 +1,461 @@
+<!-- ═══════════════════════════════════════════
+   SECTION 3 — Collections · Promo · Gender Cards · Gender Products · USP Bar
+   Pure Tailwind CSS (CDN)
+═══════════════════════════════════════════ -->
+
+<style>
+  /* Section divider */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    justify-content: center;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: "";
+    flex: 1;
+    max-width: 200px;
+    height: 1px;
+    background: #ddd5c8;
+  }
+  .section-divider span {
+    color: #b0a494;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* Collection card */
+  .coll-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+  }
+  .coll-img-wrap {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    position: relative;
+    box-shadow: 0 2px 12px rgba(44, 40, 32, 0.08);
+    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .coll-card:hover .coll-img-wrap {
+    box-shadow: 0 6px 28px rgba(44, 40, 32, 0.12);
+    transform: translateY(-3px);
+  }
+  .coll-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+    background: #e8e0d8;
+  }
+  .coll-card:hover .coll-img-wrap img {
+    transform: scale(1.08);
+  }
+  .coll-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2c2820;
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+  .coll-explore {
+    font-size: 11px;
+    color: #5a524a;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .coll-card:hover .coll-explore {
+    color: #2c2820;
+  }
+
+  /* Collection grid */
+  .coll-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 1024px) {
+    .coll-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 860px) {
+    .coll-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 540px) {
+    .coll-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+  }
+
+  /* Gender card */
+  .gender-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .gender-img-wrap {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(44, 40, 32, 0.08);
+  }
+  .gender-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #e8e0d8;
+  }
+  .gender-name {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #2c2820;
+  }
+  .gender-explore {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #5a524a;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .gender-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 540px) {
+    .gender-cards {
+      gap: 8px;
+    }
+  }
+
+  /* Gender / featured product card */
+  .prod-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+    border: 1px solid transparent;
+  }
+  .prod-img-wrap {
+    width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    background: #f5f0eb;
+    position: relative;
+    border-radius: 16px;
+  }
+  .prod-img-wrap img {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+  .prod-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    z-index: 2;
+  }
+  .badge-sale {
+    background: #8b2020;
+    color: #fff;
+  }
+  .badge-new {
+    background: #4ebfc0;
+    color: #fff;
+  }
+  .prod-wish {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    color: black;
+    z-index: 2;
+    cursor: pointer;
+  }
+  .prod-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #2c2820;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .price-cur {
+    font-size: 12px;
+    font-weight: 600;
+    color: #111;
+  }
+
+  /* Gender products grid */
+  .gprod-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 1024px) {
+    .gprod-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 860px) {
+    .gprod-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 540px) {
+    .gprod-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+  }
+
+  /* USP bar */
+  .usp-bar {
+    background: #e4e4e4;
+    border-top: 1px solid #ede8e2;
+    border-bottom: 1px solid #ede8e2;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .usp-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .usp-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 20px 16px;
+    min-width: 110px;
+    flex: 1;
+    border-right: 1px solid #ede8e2;
+    text-align: center;
+    cursor: default;
+    transition: background 0.2s;
+  }
+  .usp-item:last-child {
+    border-right: none;
+  }
+  .usp-item:hover {
+    background: #f7f3ee;
+  }
+  .usp-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f7f3ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #5a524a;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .usp-item:hover .usp-icon {
+    background: #e2c4ba;
+    color: #2c2820;
+  }
+  .usp-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #2c2820;
+    font-family: "Nunito Sans", sans-serif;
+    letter-spacing: 0.3px;
+    line-height: 1.3;
+  }
+
+  /* Extra / view more */
+  .extra {
+    display: none !important;
+  }
+  .extra.show {
+    display: block !important;
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<!-- ══ SHOP BY COLLECTION ══ -->
+<section class="bg-white px-[clamp(16px,4vw,52px)] py-[clamp(32px,1vw,60px)]">
+  <div class="text-center mb-7">
+    <h2
+      class="font-['Nunito_Sans'] text-[clamp(20px,2.5vw,30px)] font-semibold text-[#2c2820]"
+    >
+      Shop By Collection
+    </h2>
+    <div class="section-divider"><span>◈</span></div>
+  </div>
+  <div class="coll-grid" id="collGrid"></div>
+  <div class="text-center">
+    <button
+      id="btnColl"
+      class="inline-flex items-center gap-2 px-8 py-[11px] bg-[#2c2820] text-white rounded-[30px] text-[12px] font-bold tracking-[1.5px] uppercase mt-7 hover:bg-[#5a524a] hover:-translate-y-px hover:shadow-[0_6px_28px_rgba(44,40,32,0.12)] transition-all"
+    >
+      View More <i class="fa fa-arrow-right"></i>
+    </button>
+  </div>
+</section>
+
+<!-- ══ PROMO BANNER ══ -->
+<section class="relative overflow-hidden bg-[#f9f4f0] p-0">
+  <div class="relative z-[2] w-full p-0">
+    <img
+      src=".././assets/homepage-images/promobanner.png"
+      alt="promo banner"
+      class="w-full h-full object-cover block"
+    />
+  </div>
+</section>
+
+<!-- ══ SHOP BY GENDER — IMAGE CARDS ══ -->
+<section class="bg-white px-[clamp(16px,4vw,52px)] py-[clamp(32px,5vw,60px)]">
+  <div class="text-center mb-7">
+    <h2
+      class="font-['Nunito_Sans'] text-[clamp(20px,2.5vw,30px)] font-semibold text-[#2c2820]"
+    >
+      Shop By Gender
+    </h2>
+    <div class="section-divider"><span>◆</span></div>
+  </div>
+
+  <div class="gender-cards">
+    <div class="gender-card">
+      <div class="gender-img-wrap">
+        <img src=".././assets/homepage-images/shopgen2.jpg" alt="Men" />
+      </div>
+      <div class="flex flex-col items-center gap-1 text-center">
+        <div class="gender-name">MEN</div>
+        <div class="gender-explore">
+          Explore <i class="fa fa-arrow-right" style="font-size: 9px"></i>
+        </div>
+      </div>
+    </div>
+    <div class="gender-card">
+      <div class="gender-img-wrap">
+        <img src=".././assets/homepage-images/shopgen1.jpg" alt="Kids" />
+      </div>
+      <div class="flex flex-col items-center gap-1 text-center">
+        <div class="gender-name">KIDS</div>
+        <div class="gender-explore">
+          Explore <i class="fa fa-arrow-right" style="font-size: 9px"></i>
+        </div>
+      </div>
+    </div>
+    <div class="gender-card">
+      <div class="gender-img-wrap">
+        <img src=".././assets/homepage-images/shopgen3.jpg" alt="Women" />
+      </div>
+      <div class="flex flex-col items-center gap-1 text-center">
+        <div class="gender-name">WOMEN</div>
+        <div class="gender-explore">
+          Explore <i class="fa fa-arrow-right" style="font-size: 9px"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center">
+    <button
+      onclick="showToast('Browsing all gender collections...')"
+      class="inline-flex items-center gap-2 px-8 py-[11px] bg-[#2c2820] text-white rounded-[30px] text-[12px] font-bold tracking-[1.5px] uppercase mt-7 hover:bg-[#5a524a] hover:-translate-y-px transition-all"
+    >
+      View More <i class="fa fa-arrow-right"></i>
+    </button>
+  </div>
+</section>
+
+<!-- ══ GENDER PRODUCTS ══ -->
+<section
+  class="bg-[#f5f1eb] px-[clamp(16px,4vw,52px)] py-[clamp(32px,5vw,30px)]"
+>
+  <div class="text-center mb-7">
+    <h2
+      class="font-['Nunito_Sans'] text-[clamp(20px,2.5vw,30px)] font-semibold text-[#2c2820]"
+    >
+      Shop By Gender
+    </h2>
+    <div class="section-divider"><span>✦</span></div>
+  </div>
+  <div class="gprod-grid" id="gprodGrid"></div>
+</section>
+
+<!-- ══ USP BAR ══ -->
+<div class="usp-bar mb-0">
+  <div class="usp-item">
+    <div class="usp-icon"><i class="fa fa-gem"></i></div>
+    <div class="usp-label">2500+<br />Unique Designs</div>
+  </div>
+  <div class="usp-item">
+    <div class="usp-icon"><i class="fa fa-shield-alt"></i></div>
+    <div class="usp-label">Assured<br />Warranty</div>
+  </div>
+  <div class="usp-item">
+    <div class="usp-icon"><i class="fa fa-star"></i></div>
+    <div class="usp-label">Celebrity<br />Favorite</div>
+  </div>
+  <div class="usp-item">
+    <div class="usp-icon"><i class="fa fa-video"></i></div>
+    <div class="usp-label">Video Calling<br />Assistance</div>
+  </div>
+  <div class="usp-item">
+    <div class="usp-icon"><i class="fa fa-globe"></i></div>
+    <div class="usp-label">Shipping<br />Worldwide</div>
+  </div>
+</div>

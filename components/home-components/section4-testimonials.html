@@ -1,0 +1,181 @@
+<!-- ═══════════════════════════════════════════
+   SECTION 4 — Testimonials · Newsletter
+   Pure Tailwind CSS (CDN)
+═══════════════════════════════════════════ -->
+
+<style>
+  /* Testimonials */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .testi-model-img {
+    width: 100%;
+    aspect-ratio: 0.72;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 6px 28px rgba(44, 40, 32, 0.12);
+    background: #e8e0d8;
+  }
+  .testi-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c2820;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .testi-card p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #5a524a;
+  }
+  .testi-author {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #ddd5c8;
+  }
+  .testi-author strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2c2820;
+  }
+  .testi-author span {
+    font-size: 12px;
+    color: #b0a494;
+  }
+  .testi-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1.5px solid #ddd5c8;
+    font-size: 12px;
+    color: #5a524a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.28s;
+  }
+  .testi-nav-btn:hover {
+    background: #e2c4ba;
+    border-color: #e2c4ba;
+    color: #2c2820;
+  }
+  .testi-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ddd5c8;
+    cursor: pointer;
+    transition: all 0.28s;
+  }
+  .testi-dot.active {
+    background: #2c2820;
+    transform: scale(1.25);
+  }
+
+  /* Newsletter input placeholder */
+  #nlEmail::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+  }
+  #nlEmail:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  /* Responsive testi grid */
+  @media (max-width: 860px) {
+    .testi-grid {
+      grid-template-columns: 160px 1fr;
+    }
+    .testi-grid .testi-card:last-child {
+      display: none;
+    }
+  }
+  @media (max-width: 540px) {
+    .testi-grid {
+      grid-template-columns: 1fr;
+    }
+    .testi-model-img {
+      display: none;
+    }
+    .testi-grid .testi-card:last-child {
+      display: block !important;
+    }
+  }
+</style>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section
+  class="bg-[#d5cab5] px-[clamp(16px,4vw,52px)] py-[clamp(32px,5vw,60px)]"
+>
+  <!-- Header row -->
+  <div class="flex items-center justify-between mb-1.5">
+    <h2
+      class="font-['Playfair_Display'] text-[clamp(18px,2.5vw,24px)] font-semibold text-[#2c2820]"
+    >
+      Loved By Customers
+    </h2>
+    <div class="flex gap-2">
+      <button class="testi-nav-btn" id="testiPrev">
+        <i class="fa fa-arrow-left"></i>
+      </button>
+      <button class="testi-nav-btn" id="testiNext">
+        <i class="fa fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Rule -->
+  <div class="h-px bg-[#ddd5c8] mt-2.5 mb-7"></div>
+
+  <!-- Grid: photo + 2 cards -->
+  <div class="testi-grid" id="testiGrid">
+    <img
+      class="testi-model-img"
+      src="../../assets/homepage-images/testimonial.png"
+      alt="Customer"
+    />
+    <div class="testi-card" id="testi1"></div>
+    <div class="testi-card" id="testi2"></div>
+  </div>
+
+  <!-- Dots -->
+  <div class="flex justify-center gap-[7px] mt-7" id="testiDots"></div>
+</section>
+
+<!-- ══ NEWSLETTER ══ -->
+<section
+  class="bg-[#2c2820] px-[clamp(16px,4vw,52px)] py-[clamp(36px,5vw,56px)] text-center"
+>
+  <h3
+    class="font-['Playfair_Display'] text-[clamp(20px,3vw,28px)] text-white mb-2"
+  >
+    Stay in the Glow
+  </h3>
+  <p class="text-[13.5px] text-[#c9c0af] mb-6 leading-[1.6]">
+    Subscribe to get early access to new collections,<br />exclusive offers, and
+    styling tips.
+  </p>
+  <div
+    class="flex max-w-[420px] mx-auto rounded-lg overflow-hidden shadow-[0_6px_28px_rgba(44,40,32,0.12)]"
+  >
+    <input
+      id="nlEmail"
+      type="email"
+      placeholder="Enter your email address"
+      class="flex-1 px-[18px] py-[14px] border border-white/15 border-r-0 rounded-l-lg text-[13px] bg-white/10 text-white"
+    />
+    <button
+      onclick="handleNewsletter()"
+      class="px-[22px] py-[14px] bg-[#4ebfc0] text-white text-[12px] font-black tracking-[1px] uppercase rounded-r-lg hover:bg-[#3aacad] transition-colors"
+    >
+      Subscribe
+    </button>
+  </div>
+</section>

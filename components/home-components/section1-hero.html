@@ -1,0 +1,385 @@
+<style>
+  /* Hero animations */
+  .hero {
+    position: relative;
+    height: clamp(240px, 42vw, 500px);
+    overflow: hidden;
+    background: #3e3630;
+  }
+  .hero-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .hero-slide {
+    min-width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.58;
+    transition: transform 6s ease;
+  }
+  .hero-slide.active img {
+    transform: scale(1.04);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      rgba(44, 40, 32, 0.65) 0%,
+      rgba(44, 40, 32, 0.15) 60%,
+      transparent 100%
+    );
+  }
+  .hero-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 clamp(16px, 4vw, 52px);
+    z-index: 3;
+  }
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #f0dbd4;
+    margin-bottom: 12px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.5s 0.2s,
+      transform 0.5s 0.2s;
+  }
+  .hero-content h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(24px, 4.5vw, 48px);
+    color: #fff;
+    line-height: 1.18;
+    max-width: 420px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.5s 0.35s,
+      transform 0.5s 0.35s;
+  }
+  .hero-content h1 em {
+    font-style: italic;
+    color: #f0dbd4;
+  }
+  .hero-cta {
+    margin-top: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fff;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.6);
+    padding-bottom: 3px;
+    width: fit-content;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.5s 0.5s,
+      transform 0.5s 0.5s,
+      border-color 0.2s;
+  }
+  .hero-cta:hover {
+    border-color: #f0dbd4;
+    color: #f0dbd4;
+  }
+  .hero-slide.active .hero-tag,
+  .hero-slide.active h1,
+  .hero-slide.active .hero-cta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mobile nav */
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    border-bottom: 2px solid #ddd5c8;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s ease;
+  }
+  .mobile-nav.open {
+    max-height: 400px;
+  }
+
+  /* Hamburger */
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #2c2820;
+    border-radius: 2px;
+    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hamburger.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .hamburger.open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .hamburger.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Hero dot/btn */
+  .hero-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.28s;
+  }
+  .hero-dot.active {
+    background: #fff;
+    transform: scale(1.3);
+  }
+  .hero-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.28s;
+  }
+  .hero-btn:hover {
+    background: rgba(255, 255, 255, 0.32);
+  }
+
+  /* Tags bar */
+  .tags-bar {
+    background: #2c2820;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tags-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .tag-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 28px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-right: 2px solid rgba(219, 218, 218, 0.865);
+    cursor: pointer;
+    flex: 1;
+    justify-content: center;
+  }
+
+  @media (max-width: 860px) {
+    .tag-pill{
+      font-size: 15px;
+    }
+  }
+
+  .tag-pill:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .prod-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    z-index: 2;
+  }
+  .badge-sale {
+    background: #8b2020;
+    color: #fff;
+  }
+  .badge-new {
+    background: #4ebfc0;
+    color: #fff;
+  }
+  .price-cur {
+    font-size: 14px;
+    font-weight: 900;
+    color: #2c2820;
+  }
+  .price-old {
+    font-size: 11px;
+    color: #b0a494;
+    text-decoration: line-through;
+  }
+  .price-save {
+    font-size: 10px;
+    font-weight: 700;
+    color: #d04040;
+    background: #fff0f0;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .act-btn {
+    background: none;
+    padding: 5px 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+    border: none;
+  }
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 1024px) {
+    .prod-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 860px) {
+    .nav-links {
+      display: none !important;
+    }
+    .hamburger {
+      display: flex !important;
+    }
+    .mobile-nav {
+      display: flex;
+    }
+    .prod-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 540px) {
+    .prod-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+  }
+  .extra {
+    display: none !important;
+  }
+  .extra.show {
+    display: block !important;
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<!-- ══ HERO SLIDER ══ -->
+<section class="hero" id="hero">
+  <div class="hero-track" id="heroTrack">
+    <div class="hero-slide active">
+      <img
+        src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1600&h=600&fit=crop&auto=format&q=80"
+        alt="Hero 1"
+      />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-tag">New Collection 2024</div>
+        <h1>Unveiling the Beauty<br />of <em>Fine Jewelry</em></h1>
+        <a href="#" class="hero-cta"
+          >Shop Now <i class="fa fa-arrow-right" style="font-size: 10px"></i
+        ></a>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="../../assets/homepage-images/bannerImg.jpg" alt="Hero 2" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-tag">Exclusive Designs</div>
+        <h1>
+          Crafted with <em>Love &<br />Elegance</em>
+        </h1>
+        <a href="#" class="hero-cta"
+          >Explore <i class="fa fa-arrow-right" style="font-size: 10px"></i
+        ></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dots -->
+  <div
+    class="absolute bottom-[26px] left-[clamp(16px,4vw,52px)] flex gap-[7px] z-10"
+    id="heroDots"
+  >
+    <div class="hero-dot active" data-i="0"></div>
+    <div class="hero-dot" data-i="1"></div>
+    <div class="hero-dot" data-i="2"></div>
+  </div>
+
+  <!-- Prev / Next -->
+  <div
+    class="absolute bottom-[100px] right-[clamp(16px,4vw,52px)] flex gap-2 z-10"
+  >
+    <button class="hero-btn" id="heroPrev">
+      <i class="fa fa-arrow-left"></i>
+    </button>
+    <button class="hero-btn" id="heroNext">
+      <i class="fa fa-arrow-right"></i>
+    </button>
+  </div>
+</section>
+
+<!-- ══ TAGS BAR ══ -->
+<div class="tags-bar">
+  <div class="tag-pill">UNIQUE</div>
+  <div class="tag-pill">SILVER</div>
+  <div class="tag-pill">GOLD</div>
+</div>
+
+<!-- ══ FEATURED PRODUCTS ══ -->
+<section class="bg-white px-[clamp(16px,4vw,52px)] py-[clamp(32px,5vw,60px)]">
+
+  <!-- GRID -->
+  <div id="featGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+  </div>
+
+  <!-- BUTTON -->
+  <div class="text-center">
+    <button
+      id="btnFeat"
+      class="inline-flex items-center gap-2 px-8 py-[11px] bg-[#2c2820] text-white rounded-[30px] text-[12px] font-bold tracking-[1.5px] uppercase mt-7 hover:bg-[#5a524a] hover:-translate-y-px hover:shadow-[0_6px_28px_rgba(44,40,32,0.12)] transition-all"
+    >
+      View More <i class="fa fa-arrow-right"></i>
+    </button>
+  </div>
+
+</section>

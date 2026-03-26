@@ -1,0 +1,121 @@
+<nav class="sticky top-0 w-full z-[1000] bg-[#F9F6F6] border-b border-[#ede8e2] shadow-[0_2px_10px_rgba(44,40,32,0.06)]">
+
+  <!-- Desktop Navbar -->
+  <div class="flex items-center justify-between px-[clamp(16px,4vw,52px)] h-[50px] max-w-[1440px] mx-auto">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-2.5 flex-shrink-0">
+      <img src="../assets/logo.png" alt="Lumière Jewelry"
+        class="h-[62px] w-auto object-contain mix-blend-multiply" />
+    </div>
+
+    <!-- Desktop Links -->
+    <ul class="nav-links hidden lg:flex items-center">
+      <li><a href="Home.html"       class="flex items-center px-4 h-[62px] text-[13px] font-bold text-[#5a524a] tracking-[0.5px] hover:text-[#2c2820] transition-colors">Home</a></li>
+      <li><a href="Category.html"   class="flex items-center px-4 h-[62px] text-[13px] font-bold text-[#5a524a] tracking-[0.5px] hover:text-[#2c2820] transition-colors">Category</a></li>
+      <li><a href="Collection.html" class="flex items-center px-4 h-[62px] text-[13px] font-bold text-[#5a524a] tracking-[0.5px] hover:text-[#2c2820] transition-colors">Collections</a></li>
+      <li><a href="Shop.html"       class="flex items-center px-4 h-[62px] text-[13px] font-bold text-[#5a524a] tracking-[0.5px] hover:text-[#2c2820] transition-colors">Shop</a></li>
+      <li><a href="Offers.html"     class="flex items-center px-4 h-[62px] text-[13px] font-bold text-[#5a524a] tracking-[0.5px] hover:text-[#2c2820] transition-colors">Offers</a></li>
+      <li><a href="Gift.html"       class="flex items-center px-4 h-[62px] text-[13px] font-bold text-[#5a524a] tracking-[0.5px] hover:text-[#2c2820] transition-colors">Gift Store</a></li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-1.5">
+
+      <button id="searchBtn"
+        class="w-[38px] h-[38px] rounded-full flex items-center justify-center text-[16px] text-[#5a524a] hover:bg-[#f7f3ee] hover:text-[#2c2820] transition-all"
+        title="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+      <!-- ── User Icon + Dropdown ── -->
+      <div class="relative" id="profileWrapper">
+        <button id="profileBtn"
+          class="w-[38px] h-[38px] rounded-full flex items-center justify-center text-[16px] text-[#5a524a] hover:bg-[#f7f3ee] hover:text-[#2c2820] transition-all"
+          title="Account">
+          <i class="fa-regular fa-user"></i>
+        </button>
+
+        <!-- Dropdown -->
+        <div id="profileDropdown"
+          class="hidden absolute right-0 top-[46px] w-[300px] bg-white border border-[#ede8e2] rounded-xl shadow-[0_8px_30px_rgba(44,40,32,0.12)] overflow-hidden z-[1100]">
+          <!-- Menu items -->
+          <a href="#" class="flex items-center gap-3 px-4 py-3 text-[13px] text-[#5a524a] hover:bg-[#f7f3ee] hover:text-[#2c2820] transition-colors border-b border-[#ede8e2]">
+            Your Account
+          </a>
+          <a href="profile.html" class="flex items-center gap-3 px-4 py-3 text-[13px] text-[#5a524a] hover:bg-[#f7f3ee] hover:text-[#2c2820] transition-colors border-b border-[#ede8e2]">
+            <i class="fa-regular fa-address-card w-4 text-center"></i> Persional Information
+          </a>
+          <a href="#" class="flex items-center gap-3 px-4 py-3 text-[13px] text-[#5a524a] hover:bg-[#f7f3ee] hover:text-[#2c2820] transition-colors border-b border-[#ede8e2]">
+            <i class="fa-solid fa-box w-4 text-center"></i> My Orders
+          </a>
+          <a href="wishlist.html" class="flex items-center gap-3 px-4 py-3 text-[13px] text-[#5a524a] hover:bg-[#f7f3ee] hover:text-[#2c2820] transition-colors border-b border-[#ede8e2]">
+            <i class="fa-regular fa-heart w-4 text-center"></i> Wishlist
+          </a>
+          <a href="#" class="flex items-center gap-3 px-4 py-3 text-[13px] text-[#5a524a] hover:bg-[#f7f3ee] hover:text-[#2c2820] transition-colors border-b border-[#ede8e2]">
+            <i class="fa-solid fa-location-dot w-4 text-center"></i> Coupons
+          </a>
+          <button class="w-full flex items-center gap-3 px-4 py-3 text-[13px] text-red-500 hover:bg-red-50 transition-colors">
+            <i class="fa-solid fa-arrow-right-from-bracket w-4 text-center"></i> Logout
+          </button>
+
+        </div>
+      </div>
+      <!-- ── End Dropdown ── -->
+
+      <button class="w-[38px] h-[38px] rounded-full flex items-center justify-center text-[16px] text-[#5a524a] hover:bg-[#f7f3ee] hover:text-[#2c2820] transition-all" title="Wishlist">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+
+      <button id="cartBtn"
+        class="w-[38px] h-[38px] rounded-full flex items-center justify-center text-[16px] text-[#5a524a] hover:bg-[#f7f3ee] hover:text-[#2c2820] transition-all relative"
+        title="Cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-badge" id="cartBadge"></span>
+      </button>
+
+      <!-- Hamburger -->
+      <div id="hamburger"
+        class="flex lg:hidden flex-col gap-[5px] w-[38px] h-[38px] items-center justify-center cursor-pointer rounded-lg hover:bg-[#f0ece6] transition-all">
+        <span class="block w-5 h-[2px] bg-[#2c2820] rounded transition-all"></span>
+        <span class="block w-5 h-[2px] bg-[#2c2820] rounded transition-all"></span>
+        <span class="block w-5 h-[2px] bg-[#2c2820] rounded transition-all"></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ MOBILE NAV SIDEBAR ══ -->
+<div id="mobileNav"
+  class="fixed top-0 right-0 w-[75%] max-w-[300px] h-full bg-[#F9F6F6] z-[999] lg:hidden overflow-y-auto translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+
+  <div class="flex items-center justify-between px-5 py-4 border-b border-[#ede8e2]">
+    <span class="font-['Playfair_Display'] text-[16px] font-semibold text-[#2c2820]">Aajiva</span>
+    <button onclick="closeMobileNav()"
+      class="w-[34px] h-[34px] rounded-full bg-[#f0ece6] flex items-center justify-center text-[#5a524a] hover:bg-[#e2c4ba] hover:text-[#2c2820] transition-colors">
+      <i class="fa fa-times text-[14px]"></i>
+    </button>
+  </div>
+
+  <nav class="flex flex-col py-2">
+    <a href="Home.html"       class="flex items-center gap-3 px-6 py-[14px] text-[14px] font-semibold text-[#5a524a] border-b border-[#ede8e2] hover:bg-[#f0ece6] hover:text-[#2c2820] transition-all"><i class="fa-solid fa-house text-[13px] w-4"></i> Home</a>
+    <a href="Category.html"   class="flex items-center gap-3 px-6 py-[14px] text-[14px] font-semibold text-[#5a524a] border-b border-[#ede8e2] hover:bg-[#f0ece6] hover:text-[#2c2820] transition-all"><i class="fa-solid fa-layer-group text-[13px] w-4"></i> Category</a>
+    <a href="Collection.html" class="flex items-center gap-3 px-6 py-[14px] text-[14px] font-semibold text-[#5a524a] border-b border-[#ede8e2] hover:bg-[#f0ece6] hover:text-[#2c2820] transition-all"><i class="fa-solid fa-layer-group text-[13px] w-4"></i> Collections</a>
+    <a href="Shop.html"       class="flex items-center gap-3 px-6 py-[14px] text-[14px] font-semibold text-[#5a524a] border-b border-[#ede8e2] hover:bg-[#f0ece6] hover:text-[#2c2820] transition-all"><i class="fa-solid fa-bag-shopping text-[13px] w-4"></i> Shop</a>
+    <a href="Offers.html"     class="flex items-center gap-3 px-6 py-[14px] text-[14px] font-semibold text-[#5a524a] border-b border-[#ede8e2] hover:bg-[#f0ece6] hover:text-[#2c2820] transition-all"><i class="fa-solid fa-tag text-[13px] w-4"></i> Offers</a>
+    <a href="Gift.html"       class="flex items-center gap-3 px-6 py-[14px] text-[14px] font-semibold text-[#5a524a] border-b border-[#ede8e2] hover:bg-[#f0ece6] hover:text-[#2c2820] transition-all"><i class="fa-solid fa-gift text-[13px] w-4"></i> Gift Store</a>
+    <!-- Profile items in mobile -->
+    <a href="#" class="flex items-center gap-3 px-6 py-[14px] text-[14px] font-semibold text-[#5a524a] border-b border-[#ede8e2] hover:bg-[#f0ece6] hover:text-[#2c2820] transition-all"><i class="fa-solid fa-box text-[13px] w-4"></i> My Orders</a>
+    <a href="wishlist.html" class="flex items-center gap-3 px-6 py-[14px] text-[14px] font-semibold text-[#5a524a] border-b border-[#ede8e2] hover:bg-[#f0ece6] hover:text-[#2c2820] transition-all"><i class="fa-regular fa-heart text-[13px] w-4"></i> Wishlist</a>
+    <a href="#" class="flex items-center gap-3 px-6 py-[14px] text-[14px] font-semibold text-[#5a524a] border-b border-[#ede8e2] hover:bg-[#f0ece6] hover:text-[#2c2820] transition-all"><i class="fa-solid fa-location-dot text-[13px] w-4"></i> Coupons</a>
+  </nav>
+
+  <div class="mt-auto px-6 py-5 border-t border-[#ede8e2] flex items-center gap-4">
+    <a href="profile.html" class="flex items-center gap-2 text-[13px] text-[#5a524a] hover:text-[#2c2820] transition-colors">
+      <i class="fa-regular fa-user text-[15px]"></i> Account
+    </a>
+    <button class="flex items-center gap-2 text-[13px] text-red-500 hover:text-red-600 transition-colors">
+      <i class="fa-solid fa-arrow-right-from-bracket text-[15px]"></i> Logout
+    </button>
+  </div>
+</div>

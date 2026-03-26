@@ -1,0 +1,178 @@
+<style>
+  /* Hero image smooth load */
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    image-rendering: -webkit-optimize-contrast;
+    transition: opacity 0.4s ease;
+  }
+
+  /* Product card image zoom */
+  .gift-img-wrap { overflow: hidden; border-radius: 0.75rem; }
+  .gift-img-wrap img { transition: transform 0.35s ease; }
+  .gift-img-wrap:hover img { transform: scale(1.05); }
+</style>
+
+<section class="w-full bg-white">
+
+  <!-- ── Hero Image ── -->
+  <div class="relative w-full lg:pb-3 h-[220px] sm:h-[350px] md:h-[500px] lg:h-[800px] overflow-hidden">
+    <img
+      src="../../assets/gift-images/heroImg.png"
+      class="hero-img"
+      alt="Gift Store Hero"
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+
+  <!-- ── Tab Bar — centered ── -->
+  <div class="w-full mt-5 mb-5 overflow-x-auto"
+    style="scrollbar-width:none; -ms-overflow-style:none;">
+    <div class="flex items-center justify-center gap-0 px-4 min-w-max mx-auto">
+
+      <button class="gift-tab text-[12px] sm:text-[13px] lg:text-[16px] font-[400] font-['Nunito_Sans'] text-[#171616] px-3 sm:px-4 lg:px-5 py-3">
+        Gifts for Him
+      </button>
+
+      <button class="gift-tab text-[12px] sm:text-[13px] lg:text-[16px] font-[400] font-['Nunito_Sans'] text-[#171616] px-3 sm:px-4 lg:px-5 py-3 flex items-center gap-1">
+        Gifts for Her <i class="fa fa-chevron-down text-[9px] ml-1"></i>
+      </button>
+
+      <button class="gift-tab text-[12px] sm:text-[13px] lg:text-[16px] font-[400] font-['Nunito_Sans'] text-[#171616] px-3 sm:px-4 lg:px-5 py-3 flex items-center gap-1">
+        Gifts for Kids <i class="fa fa-chevron-down text-[9px] ml-1"></i>
+      </button>
+
+      <button class="gift-tab text-[12px] sm:text-[13px] lg:text-[16px] font-[400] font-['Nunito_Sans'] text-[#171616] px-3 sm:px-4 lg:px-5 py-3 flex items-center gap-1">
+        Corporate Gifting <i class="fa fa-chevron-down text-[9px] ml-1"></i>
+      </button>
+
+      <button class="gift-tab text-[12px] sm:text-[13px] lg:text-[16px] font-[400] font-['Nunito_Sans'] text-[#171616] px-3 sm:px-4 lg:px-5 py-3 flex items-center gap-1">
+        Gifts for Parents <i class="fa fa-chevron-down text-[9px] ml-1"></i>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ── Product Grid ── -->
+  <div class="px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+
+      <!-- Card 1 -->
+      <div class="flex flex-col gap-2">
+        <div class="gift-img-wrap w-full bg-[#f0ece6]" style="aspect-ratio:1/1">
+          <img
+            src="../../assets/gift-images/hero1.jpg"
+            alt="Teardrop Diamond Stud Earrings"
+            class="w-full h-full object-cover"
+            loading="lazy" decoding="async"
+          />
+        </div>
+        <p class="text-[12px] sm:text-[13px] lg:text-[15px] font-[400] font-['Nunito_Sans'] text-[#1A1111]">Teardrop Diamond Stud Earrings</p>
+        <div class="flex items-center justify-between flex-wrap gap-1">
+          <div class="flex items-center gap-1 flex-wrap">
+            <span class="text-[13px] lg:text-[15px] font-bold text-[#2c2820]">₹ 599</span>
+            <span class="text-[10px] lg:text-[12px] text-[#9b8b7e] line-through">₹699</span>
+            <span class="text-[10px] lg:text-[11px] text-red-500 font-semibold">(₹100 Off)</span>
+          </div>
+          <div class="flex items-center gap-2 lg:gap-4">
+            <button class="text-[#222222] hover:text-red-500 transition-colors text-[13px] lg:text-[15px]">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <button class="text-[#222222] hover:text-[#2c2820] transition-colors text-[13px] lg:text-[15px]">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="flex flex-col gap-2">
+        <div class="gift-img-wrap w-full bg-[#f0ece6]" style="aspect-ratio:1/1">
+          <img
+            src="../../assets/gift-images/hero2.jpg"
+            alt="Lakshmi Temple Necklace Set"
+            class="w-full h-full object-cover"
+            loading="lazy" decoding="async"
+          />
+        </div>
+        <p class="text-[12px] sm:text-[13px] lg:text-[15px] font-[400] font-['Nunito_Sans'] text-[#1A1111]">Lakshmi Temple Necklace Set</p>
+        <div class="flex items-center justify-between flex-wrap gap-1">
+          <div class="flex items-center gap-1 flex-wrap">
+            <span class="text-[13px] lg:text-[15px] font-bold text-[#2c2820]">₹ 249</span>
+            <span class="text-[10px] lg:text-[12px] text-[#9b8b7e] line-through">₹299</span>
+            <span class="text-[10px] lg:text-[11px] text-red-500 font-semibold">(₹50 Off)</span>
+          </div>
+          <div class="flex items-center gap-2 lg:gap-4">
+            <button class="text-[#222222] hover:text-red-500 transition-colors text-[13px] lg:text-[15px]">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <button class="text-[#222222] hover:text-[#2c2820] transition-colors text-[13px] lg:text-[15px]">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="flex flex-col gap-2">
+        <div class="gift-img-wrap w-full bg-[#f0ece6]" style="aspect-ratio:1/1">
+          <img
+            src="../../assets/gift-images/hero3.jpg"
+            alt="Dainty Flower Anklet"
+            class="w-full h-full object-cover"
+            loading="lazy" decoding="async"
+          />
+        </div>
+        <p class="text-[12px] sm:text-[13px] lg:text-[15px] font-[400] font-['Nunito_Sans'] text-[#1A1111]">Dainty Flower Anklet</p>
+        <div class="flex items-center justify-between flex-wrap gap-1">
+          <div class="flex items-center gap-1 flex-wrap">
+            <span class="text-[13px] lg:text-[15px] font-bold text-[#2c2820]">₹ 999</span>
+            <span class="text-[10px] lg:text-[12px] text-[#9b8b7e] line-through">₹1199</span>
+            <span class="text-[10px] lg:text-[11px] text-red-500 font-semibold">(₹120 Off)</span>
+          </div>
+          <div class="flex items-center gap-2 lg:gap-4">
+            <button class="text-[#222222] hover:text-red-500 transition-colors text-[13px] lg:text-[15px]">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <button class="text-[#222222] hover:text-[#2c2820] transition-colors text-[13px] lg:text-[15px]">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="flex flex-col gap-2">
+        <div class="gift-img-wrap w-full bg-[#f0ece6]" style="aspect-ratio:1/1">
+          <img
+            src="../../assets/gift-images/hero4.jpg"
+            alt="Modern Mangalsutra Necklace"
+            class="w-full h-full object-cover"
+            loading="lazy" decoding="async"
+          />
+        </div>
+        <p class="text-[12px] sm:text-[13px] lg:text-[14px] text-[#2c2820]">Modern Mangalsutra Necklace</p>
+        <div class="flex items-center justify-between flex-wrap gap-1">
+          <div class="flex items-center gap-1 flex-wrap">
+            <span class="text-[13px] lg:text-[15px] font-bold text-[#2c2820]">₹ 1099</span>
+            <span class="text-[10px] lg:text-[12px] text-[#9b8b7e] line-through">₹1249</span>
+            <span class="text-[10px] lg:text-[11px] text-red-500 font-semibold">(₹150 Off)</span>
+          </div>
+          <div class="flex items-center gap-2 lg:gap-4">
+            <button class="text-[#222222] hover:text-red-500 transition-colors text-[13px] lg:text-[15px]">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <button class="text-[#222222] hover:text-[#2c2820] transition-colors text-[13px] lg:text-[15px]">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>

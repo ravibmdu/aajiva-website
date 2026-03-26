@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aajiva | Home</title>
+
+    <!-- ── Google Fonts ── -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400;700;900&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,700;1,6..12,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ── Font Awesome ── -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- ── Tailwind CSS CDN ── -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ── Global base styles (resets + body + cart sidebar + toast + scroll-top) ── -->
+    <style>
+      /* Resets */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Lato", sans-serif;
+        background: #e8bfb5;
+        color: #2c2820;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      ul {
+        list-style: none;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        outline: none;
+        background: none;
+        font-family: inherit;
+      }
+      input {
+        font-family: inherit;
+      }
+
+      /* Cart overlay + sidebar */
+      .cart-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(44, 40, 32, 0.45);
+        z-index: 2000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+        backdrop-filter: blur(3px);
+      }
+      .cart-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .cart-sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 340px;
+        max-width: 95vw;
+        height: 100vh;
+        background: #fff;
+        z-index: 2001;
+        box-shadow: -10px 0 50px rgba(44, 40, 32, 0.2);
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .cart-sidebar.open {
+        transform: translateX(0);
+      }
+      @media (max-width: 540px) {
+        .cart-sidebar {
+          width: 100%;
+        }
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: #2c2820;
+        color: #fff;
+        padding: 12px 22px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+        opacity: 0;
+        transition: all 0.3s;
+        z-index: 10000;
+        pointer-events: none;
+        white-space: nowrap;
+        box-shadow: 0 14px 50px rgba(44, 40, 32, 0.16);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast i {
+        color: #4ebfc0;
+      }
+
+      /* Scroll-top button */
+      #scrollTopBtn {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #2c2820;
+        color: #fff;
+        font-size: 17px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 9999;
+        box-shadow: 0 14px 50px rgba(44, 40, 32, 0.16);
+        transition: all 0.28s;
+      }
+      #scrollTopBtn.visible {
+        display: flex;
+      }
+      #scrollTopBtn:hover {
+        background: #5a524a;
+        transform: translateY(-2px);
+      }
+
+      /* Stars empty */
+      .stars i.empty {
+        color: #ddd;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ══ ALL SECTIONS ARE INJECTED HERE BY app.js ══ -->
+    <div id="page" class="w-full max-w-full bg-white overflow-hidden"></div>
+
+    <!-- ══ CART SIDEBAR (global UI — lives outside #page) ══ -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+      <div
+        class="flex items-center justify-between px-5 pt-[22px] pb-[18px] border-b border-[#ede8e2]"
+      >
+        <h3 class="font-['Playfair_Display'] text-[18px] font-semibold">
+          Your Cart
+        </h3>
+        <div
+          onclick="closeCart()"
+          class="w-[34px] h-[34px] rounded-full bg-[#f7f3ee] flex items-center justify-center text-[15px] text-[#5a524a] cursor-pointer hover:bg-[#e2c4ba] hover:text-[#2c2820] transition-colors"
+        >
+          <i class="fa fa-times"></i>
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto px-5 py-4" id="cartItems"></div>
+      <div
+        class="px-5 py-[18px] border-t border-[#ede8e2] bg-[#f7f3ee]"
+        id="cartFooter"
+        style="display: none"
+      >
+        <div
+          class="flex justify-between text-[14px] font-bold text-[#2c2820] mb-[14px]"
+        >
+          <span>Subtotal</span><span id="cartTotal">₹0</span>
+        </div>
+        <a
+          href="#"
+          onclick="showToast('🛒 Proceeding to checkout...')"
+          class="block w-full px-4 py-[14px] bg-[#2c2820] text-white rounded-[10px] text-[13px] font-black tracking-[1.5px] uppercase text-center hover:bg-[#5a524a] transition-colors"
+        >
+          Checkout
+        </a>
+      </div>
+    </div>
+
+    <!-- ══ TOAST ══ -->
+    <div class="toast" id="toast">
+      <i class="fa fa-check-circle"></i> <span id="toastMsg"></span>
+    </div>
+
+    <!-- ══ SCROLL TOP ══ -->
+    <button
+      id="scrollTopBtn"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    >
+      <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- ══ APP JS — loads sections + all logic ══ -->
+     <script src="../js/home-page/loadNav.js"></script>
+    <script src="../js/home-page/home.js"></script>
+  </body>
+</html>

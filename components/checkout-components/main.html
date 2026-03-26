@@ -1,0 +1,162 @@
+<section class="w-full min-h-screen flex flex-col lg:flex-row bg-white">
+  <!-- ════ LEFT — Order Summary (dark sidebar) ════ -->
+  <div
+    class="w-full lg:w-[300px] flex-shrink-0 bg-[#3d3935] text-white px-6 py-8 flex flex-col gap-4"
+  >
+    <p class="text-[13px] text-white/60">Oder summery</p>
+
+    <div class="flex flex-col gap-3">
+      <p class="text-[14px] font-semibold text-white">Price Details (1 item)</p>
+
+      <div class="flex items-center justify-between">
+        <span class="text-[13px] text-white/80">Total MRP</span>
+        <span class="text-[13px] text-white">₹699</span>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span class="text-[13px] text-white/80">Discount on MRP</span>
+        <span class="text-[13px] text-green-400 font-semibold">- ₹199</span>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span class="text-[13px] text-white/80">Platform Fee</span>
+        <span class="text-[13px] text-green-400 font-semibold">Free</span>
+      </div>
+    </div>
+
+    <hr class="border-white/20" />
+
+    <div class="flex items-center justify-between">
+      <span class="text-[14px] font-semibold text-white">Total Amount</span>
+      <span class="text-[14px] font-semibold text-white">₹ 599</span>
+    </div>
+  </div>
+  <!-- ════ END LEFT ════ -->
+
+  <!-- ════ RIGHT — Address Form ════ -->
+  <div class="flex-1 px-4 sm:px-8 lg:px-12 py-8 flex flex-col gap-6">
+    <!-- Contact Details -->
+    <div class="flex flex-col gap-3">
+      <p class="text-[14px] sm:text-[15px] font-semibold text-[#0B0909]">
+        Contact details
+      </p>
+
+      <input
+        type="text"
+        placeholder="Name*"
+        class="w-full border border-[#d1d1d1] rounded-lg px-4 py-[12px] text-[13px] text-[#0B0909] placeholder-[#9b8b7e] outline-none focus:border-[#0B0909] transition-colors"
+      />
+
+      <input
+        type="tel"
+        placeholder="Mobile No*"
+        class="w-full border border-[#d1d1d1] rounded-lg px-4 py-[12px] text-[13px] text-[#0B0909] placeholder-[#9b8b7e] outline-none focus:border-[#0B0909] transition-colors"
+      />
+    </div>
+
+    <!-- Delivery Address -->
+    <div class="flex flex-col gap-3">
+      <p class="text-[14px] sm:text-[15px] font-semibold text-[#0B0909]">
+        Add delivery address
+      </p>
+
+      <!-- Pin Code -->
+      <input
+        type="text"
+        placeholder="Pin Code*"
+        maxlength="6"
+        class="w-full border border-[#d1d1d1] rounded-lg px-4 py-[12px] text-[13px] text-[#0B0909] placeholder-[#9b8b7e] outline-none focus:border-[#0B0909] transition-colors"
+      />
+
+      <!-- City + State row -->
+      <div class="flex gap-3">
+        <input
+          type="text"
+          placeholder="City*"
+          class="flex-1 border border-[#d1d1d1] rounded-lg px-4 py-[12px] text-[13px] text-[#0B0909] placeholder-[#9b8b7e] outline-none focus:border-[#0B0909] transition-colors"
+        />
+        <div
+          class="flex-1 flex items-center border border-[#d1d1d1] rounded-lg px-4 py-[12px] cursor-pointer"
+        >
+          <span class="flex-1 text-[13px] text-[#9b8b7e]">State*</span>
+          <i class="fa fa-chevron-down text-[11px] text-[#9b8b7e]"></i>
+        </div>
+      </div>
+
+      <!-- Address -->
+      <input
+        type="text"
+        placeholder="Address*"
+        class="w-full border border-[#d1d1d1] rounded-lg px-4 py-[12px] text-[13px] text-[#0B0909] placeholder-[#9b8b7e] outline-none focus:border-[#0B0909] transition-colors"
+      />
+
+      <!-- Apartment -->
+      <input
+        type="text"
+        placeholder="Apartment,building,street*"
+        class="w-full border border-[#d1d1d1] rounded-lg px-4 py-[12px] text-[13px] text-[#0B0909] placeholder-[#9b8b7e] outline-none focus:border-[#0B0909] transition-colors"
+      />
+    </div>
+
+    <!-- Address Type -->
+    <div class="flex flex-col gap-2">
+      <p class="text-[13px] sm:text-[14px] text-[#0B0909]">Address Type</p>
+      <div class="flex items-center gap-5">
+        <label
+          class="flex items-center gap-2 cursor-pointer text-[13px] text-[#0B0909]"
+        >
+          <input
+            type="radio"
+            name="addrType"
+            value="home"
+            checked
+            class="accent-[#0B0909] w-4 h-4"
+          />
+          Home
+        </label>
+        <label
+          class="flex items-center gap-2 cursor-pointer text-[13px] text-[#0B0909]"
+        >
+          <input
+            type="radio"
+            name="addrType"
+            value="office"
+            class="accent-[#0B0909] w-4 h-4"
+          />
+          Office
+        </label>
+      </div>
+    </div>
+
+    <!-- Default address checkbox -->
+    <div class="flex items-center gap-2">
+      <input
+        type="checkbox"
+        id="defaultAddr"
+        checked
+        class="w-4 h-4 accent-[#0B0909] cursor-pointer"
+      />
+      <label
+        for="defaultAddr"
+        class="text-[13px] text-[#0B0909] cursor-pointer"
+      >
+        Make thisas my default address
+      </label>
+    </div>
+
+    <!-- Cancel + Save buttons -->
+    <div class="flex gap-4 pt-2">
+      <button
+        class="flex-1 bg-[#0B0909] text-white text-[14px] font-[500] py-[14px] rounded-xl hover:bg-[#2c2820] transition-colors"
+      >
+        Cancel
+      </button>
+      <button
+        class="flex-1 bg-[#0B0909] text-white text-[14px] font-[500] py-[14px] rounded-xl hover:bg-[#2c2820] transition-colors"
+      >
+        Save
+      </button>
+    </div>
+  </div>
+  <!-- ════ END RIGHT ════ -->
+</section>

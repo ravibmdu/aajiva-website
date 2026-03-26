@@ -1,0 +1,191 @@
+<section
+  class="w-full min-h-screen flex items-center justify-center bg-white px-4 py-10"
+>
+  <div class="w-full max-w-[560px] flex flex-col gap-6">
+    <!-- Heading -->
+    <h1
+      class="text-center text-[22px] sm:text-[26px] lg:text-[32px] font-[400] font-['Poppins'] text-[#0B0909]"
+    >
+      Enter Account Details
+    </h1>
+
+    <div class="flex flex-col items-center gap-6">
+      <div class="flex flex-col gap-4">
+        <!-- Row 1: Mobile + Email -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <!-- Mobile with country code -->
+          <div
+            class="flex flex-1 items-center border border-[#d1d1d1] rounded-lg overflow-hidden"
+          >
+            <!-- Country selector -->
+            <div
+              class="flex items-center gap-1 px-3 py-[13px] border-r border-[#d1d1d1] cursor-pointer select-none flex-shrink-0"
+            >
+              <span class="text-[13px] text-[#0B0909]">IN+91</span>
+              <i class="fa fa-chevron-down text-[10px] text-[#5a524a]"></i>
+            </div>
+            <!-- Mobile input -->
+            <input
+              type="tel"
+              placeholder="Mobile Number"
+              class="flex-1 px-4 py-[13px] text-[13px] text-[#0B0909] placeholder-[#9b8b7e] outline-none bg-transparent"
+            />
+          </div>
+
+          <!-- Email -->
+          <div
+            class="flex flex-1 items-center border border-[#d1d1d1] rounded-lg"
+          >
+            <input
+              type="email"
+              placeholder="Enter Email"
+              class="flex-1 px-4 py-[13px] text-[13px] text-[#0B0909] placeholder-[#9b8b7e] outline-none bg-transparent"
+            />
+          </div>
+        </div>
+
+        <!-- Row 2: First + Last Name -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div
+            class="flex flex-1 items-center border border-[#d1d1d1] rounded-lg"
+          >
+            <input
+              type="text"
+              placeholder="First Name"
+              class="flex-1 px-4 py-[13px] text-[13px] text-[#0B0909] placeholder-[#9b8b7e] outline-none bg-transparent"
+            />
+          </div>
+
+          <div
+            class="flex flex-1 items-center border border-[#d1d1d1] rounded-lg"
+          >
+            <input
+              type="text"
+              placeholder="Last Name"
+              class="flex-1 px-4 py-[13px] text-[13px] text-[#0B0909] placeholder-[#9b8b7e] outline-none bg-transparent"
+            />
+          </div>
+        </div>
+
+        <!-- Row 3: Gender -->
+        <div class="flex items-center gap-6">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input
+              type="radio"
+              name="gender"
+              value="male"
+              class="w-4 h-4 accent-[#0B0909]"
+            />
+            <span class="text-[14px] text-[#0B0909]">Male</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input
+              type="radio"
+              name="gender"
+              value="female"
+              class="w-4 h-4 accent-[#0B0909]"
+            />
+            <span class="text-[14px] text-[#0B0909]">Female</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input
+              type="radio"
+              name="gender"
+              value="others"
+              class="w-4 h-4 accent-[#0B0909]"
+            />
+            <span class="text-[14px] text-[#0B0909]">Others</span>
+          </label>
+        </div>
+
+        <!-- Row 4: Terms checkbox -->
+        <div class="flex items-start gap-3">
+          <input
+            type="checkbox"
+            id="terms"
+            checked
+            class="w-4 h-4 mt-0.5 accent-[#0B0909] flex-shrink-0 cursor-pointer"
+          />
+          <label
+            for="terms"
+            class="text-[13px] text-[#0B0909] cursor-pointer leading-relaxed"
+          >
+            By continuing, you agree to Aajiva
+            <a href="#" class="underline hover:text-[#5a524a]"
+              >Terms & Conditions</a
+            >
+            and
+            <a href="#" class="underline hover:text-[#5a524a]"
+              >Privacy Policy</a
+            >
+          </label>
+        </div>
+      </div>
+
+      <div class="w-2/3 flex flex-col gap-3">
+        <!-- Continue Button -->
+        <button
+          class="w-full bg-[#0B0909] text-white text-[14px] font-[500] py-[14px] rounded-xl hover:bg-[#2c2820] transition-colors"
+        >
+          Continue
+        </button>
+
+        <!-- OR divider -->
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-px bg-[#d1d1d1]"></div>
+          <span class="text-[13px] text-[#9b8b7e]">OR</span>
+          <div class="flex-1 h-px bg-[#d1d1d1]"></div>
+        </div>
+
+        <!-- Social Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <!-- Google -->
+          <button
+            class="flex-1 flex items-center justify-center gap-2 border border-[#d1d1d1] rounded-[20px] py-[12px] text-[13px] font-[500] text-[#0B0909] hover:bg-[#f7f3ee] transition-colors"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 48 48"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="#EA4335"
+                d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+              />
+              <path
+                fill="#4285F4"
+                d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+              />
+              <path
+                fill="#34A853"
+                d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+              />
+            </svg>
+            Google
+          </button>
+
+          <!-- Apple -->
+          <button
+            class="flex-1 flex items-center justify-center gap-2 border border-[#d1d1d1] rounded-[20px] py-[12px] text-[13px] font-[500] text-[#0B0909] hover:bg-[#f7f3ee] transition-colors"
+          >
+            <i class="fa-brands fa-apple text-[18px]"></i>
+            Apple
+          </button>
+        </div>
+
+        <!-- Login link -->
+        <p class="text-center text-[13px] text-[#5a524a]">
+          Already have an account?
+          <a href="#" class="text-blue-400 font-semibold hover:underline ml-1"
+            >Login</a
+          >
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

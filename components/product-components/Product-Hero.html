@@ -1,0 +1,371 @@
+<section class="w-[95%] mx-auto py-6">
+  <div class="flex flex-col lg:flex-row gap-6 lg:min-h-[555px]">
+    <!-- ════ LEFT — Image Gallery (45%) ════ -->
+    <div class="w-full lg:w-[45%] flex flex-col gap-3">
+      <!-- Main Image -->
+      <div
+        class="w-full lg:top-2 lg:relative rounded-xl overflow-hidden bg-[#e8e4de]"
+        style="height: clamp(200px, 50vw, 350px)"
+      >
+        <img
+          id="mainImage"
+          src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&q=80"
+          alt="Rose Gold Ring"
+          class="w-full h-full object-cover transition-opacity duration-300"
+        />
+      </div>
+
+      <!-- Thumbnails Row -->
+      <div class="flex items-center gap-2 lg:top-6 lg:relative">
+        <button class="slider-arrow flex-shrink-0" id="thumbPrev">
+          <i class="fa fa-chevron-left"></i>
+        </button>
+
+        <!-- overflow-x-auto on mobile so thumbs scroll instead of breaking -->
+        <div
+          class="flex gap-2 flex-1 overflow-x-auto"
+          style="scrollbar-width: none; -ms-overflow-style: none"
+          id="thumbStrip"
+        >
+          <div
+            class="thumb active rounded-lg overflow-hidden flex-shrink-0"
+            style="width: 105px; height: 105px"
+            data-src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&q=80"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&q=80"
+              class="w-full h-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="thumb rounded-lg overflow-hidden flex-shrink-0"
+            style="width: 105px; height: 105px"
+            data-src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80"
+              class="w-full h-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="thumb rounded-lg overflow-hidden flex-shrink-0"
+            style="width: 105px; height: 105px"
+            data-src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&q=80"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&q=80"
+              class="w-full h-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="thumb rounded-lg overflow-hidden flex-shrink-0"
+            style="width: 105px; height: 105px"
+            data-src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&q=80"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&q=80"
+              class="w-full h-full object-cover"
+              alt=""
+            />
+          </div>
+        </div>
+
+        <button class="slider-arrow flex-shrink-0" id="thumbNext">
+          <i class="fa fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+    <!-- ════ END LEFT ════ -->
+
+    <!-- ════ RIGHT — Product Info (55%) ════ -->
+    <div class="w-full lg:w-[55%] flex flex-col gap-2 py-1">
+      <!-- Title Row — unchanged -->
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h1
+            class="font-['Nunito Sans'] font-400 text-[24px] text-[#2c2820] leading-tight"
+          >
+            Rose Gold Ring
+          </h1>
+          <p class="text-[16px] font-400 text-[#5a524a] mt-1">
+            Rosy Refresh – Set of 2 Emerald Diamond Rose Gold Ring
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0 mt-1">
+          <button
+            class="w-8 h-8 flex items-center justify-center text-[#5a524a] hover:text-[#2c2820] transition-colors text-[15px]"
+          >
+            <i class="fa-solid fa-share-nodes"></i>
+          </button>
+          <button
+            class="w-8 h-8 flex items-center justify-center text-[#5a524a] hover:text-red-500 transition-colors text-[16px]"
+          >
+            <i class="fa-regular fa-heart"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rating — unchanged -->
+      <div class="flex w-[158px] items-center gap-2">
+        <div class="text-[14px]">
+          <i class="fa-solid fa-star text-orange-300"></i>
+          <span
+            >4.3
+            <pre class="inline"> |</pre>
+          </span>
+        </div>
+        <span class="text-[14px] text-[#5a524a]">50+ Ratings</span>
+      </div>
+
+      <!-- Price — unchanged -->
+      <div class="flex items-baseline gap-3 font-['Nunito Sans'] flex-wrap">
+        <span class="text-[16px] font-[500] text-[#2c2820]">₹15000</span>
+        <span class="text-[15px] text-[#9b8b7e] line-through">₹299</span>
+        <span class="text-[16px] text-red-600 font-[500]">20% OFF</span>
+      </div>
+
+      <!-- Stock Badge — unchanged -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-[16px] font-bold text-green-700">In Stock</span>
+        <span class="text-[16px] text-[#9b8b7e]"
+          >Only 3 left – don't miss out</span
+        >
+      </div>
+
+      <!-- Size — unchanged -->
+      <div class="flex items-center gap-3">
+        <span class="text-[16px] font-[400] text-[#2c2820] tracking-wide"
+          >Size :</span
+        >
+        <span
+          class="size-pill bg-black text-[14px] text-white rounded-full px-2 py-1"
+          >Free size</span
+        >
+      </div>
+
+      <!-- Delivery Options — only width changed: full on mobile, 1/2 on desktop -->
+      <div>
+        <p
+          class="text-[16px] font-['Nunito Sans'] style-Regular text-[#2c2820] uppercase"
+        >
+          Delivery Options
+        </p>
+        <div
+          class="flex w-full lg:w-1/2 items-center border border-[#ede8e2] rounded-lg overflow-hidden bg-white"
+        >
+          <input
+            id="pincode"
+            type="text"
+            maxlength="6"
+            placeholder="Enter pincode"
+            class="flex-1 px-4 py-[10px] text-[13px] text-[#2c2820] border-none bg-transparent focus:outline-none"
+          />
+          <button
+            onclick="checkPincode()"
+            class="px-4 text-[13px] text-green-600 text-[16px] border-l border-[#ede8e2] hover:bg-[#f7f3ee] transition-colors"
+          >
+            Check
+          </button>
+        </div>
+        <p id="pincodeMsg" class="text-[14px] text-[#5a524a] mt-1.5">
+          Please enter pincode to check delivery time
+        </p>
+      </div>
+
+      <!-- Accordions -->
+      <div class="flex flex-col gap-2">
+        <!-- Accordion 1 — Product Specifications -->
+        <div
+          class="border border-[#ede8e2] rounded-lg bg-white overflow-hidden"
+        >
+          <button
+            class="accordion-btn w-full flex items-center justify-between px-4 py-3 text-left"
+            onclick="toggleAccordion(this)"
+          >
+            <div>
+              <p class="text-[14px] font-[400] text-[#2c2820]">
+                Product Specifications
+              </p>
+              <p class="text-[11.5px] text-[#9b8b7e]">
+                Key features, Usage, and more
+              </p>
+            </div>
+            <i
+              class="fa fa-chevron-down chevron transition-transform duration-300 text-sm flex-shrink-0"
+            ></i>
+          </button>
+
+          <div
+            class="accordion-body px-4 max-h-0 overflow-hidden transition-all duration-300"
+          >
+            <div class="pb-4 pt-2">
+              <!-- 1 col on mobile, 2 cols on md+ -->
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-y-1 gap-x-6 md:divide-x md:divide-[#ede8e2]"
+              >
+                <!-- Left Column — Ring 1 -->
+                <div class="flex flex-col gap-2 md:pr-4">
+                  <p class="text-[13px] font-semibold text-[#2c2820]">
+                    1. Floral Diamond Halo Ring
+                  </p>
+                  <div class="flex flex-col gap-1.5">
+                    <p class="text-[12.5px] text-[#2c2820]">
+                      <span class="font-semibold">Design:</span>
+                      <span class="text-[#e2a97e] ml-1"
+                        >Flower-inspired halo ring</span
+                      >
+                    </p>
+                    <p class="text-[12.5px] text-[#2c2820]">
+                      <span class="font-semibold">Center Stone:</span>
+                      <span class="text-[#e2a97e] ml-1"
+                        >Round brilliant-cut diamond</span
+                      >
+                    </p>
+                    <p class="text-[12.5px] text-[#2c2820]">
+                      <span class="font-semibold">Finish:</span>
+                      <span class="text-[#e2a97e] ml-1"
+                        >High polish rose gold</span
+                      >
+                    </p>
+                    <p class="text-[12.5px] text-[#2c2820]">
+                      <span class="font-semibold">Setting Style:</span>
+                      <span class="text-[#e2a97e] ml-1"
+                        >Halo / Cluster setting</span
+                      >
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Horizontal divider on mobile only -->
+                <hr class="border-[#ede8e2] md:hidden" />
+
+                <!-- Right Column — Ring 2 -->
+                <div class="flex flex-col gap-2 md:pl-4">
+                  <p class="text-[13px] font-semibold text-[#2c2820]">
+                    2. Hexagon Diamond Halo Ring
+                  </p>
+                  <div class="flex flex-col gap-1.5">
+                    <p class="text-[12.5px] text-[#2c2820]">
+                      <span class="font-semibold">Design:</span>
+                      <span class="text-[#e2a97e] ml-1"
+                        >Modern geometric hexagon halo</span
+                      >
+                    </p>
+                    <p class="text-[12.5px] text-[#2c2820]">
+                      <span class="font-semibold">Metal:</span>
+                      <span class="text-[#e2a97e] ml-1">Rose Gold</span>
+                    </p>
+                    <p class="text-[12.5px] text-[#2c2820]">
+                      <span class="font-semibold">Center Setting:</span>
+                      <span class="text-[#e2a97e] ml-1"
+                        >Diamond cluster center</span
+                      >
+                    </p>
+                    <p class="text-[12.5px] text-[#2c2820]">
+                      <span class="font-semibold">Finish:</span>
+                      <span class="text-[#e2a97e] ml-1"
+                        >High-polish rose gold</span
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 2 — More Info -->
+        <div
+          class="border border-[#ede8e2] rounded-lg bg-white overflow-hidden"
+        >
+          <button
+            class="accordion-btn w-full flex items-center justify-between px-4 py-3 text-left"
+            onclick="toggleAccordion(this)"
+          >
+            <div>
+              <p class="text-[14px] font-[400] text-[#2c2820]">More info</p>
+              <p class="text-[11.5px] text-[#9b8b7e]">
+                Features, General Details, and more
+              </p>
+            </div>
+            <i
+              class="fa fa-chevron-down chevron transition-transform duration-300 text-sm flex-shrink-0"
+            ></i>
+          </button>
+
+          <div
+            class="accordion-body px-4 max-h-0 overflow-hidden transition-all duration-300"
+          >
+            <div class="pb-4 pt-2">
+              <!-- 1 col on mobile, 2 cols on md+ -->
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-y-0 md:divide-x md:divide-[#ede8e2]"
+              >
+                <!-- Left — Key Features -->
+                <div class="flex flex-col gap-3 md:pr-6">
+                  <p class="text-[13.5px] font-semibold text-[#2c2820]">
+                    Key Features
+                  </p>
+                  <ul class="flex flex-col gap-2">
+                    <li class="text-[13px] text-[#b07d5c]">
+                      Elegant flower petal diamond halo
+                    </li>
+                    <li class="text-[13px] text-[#b07d5c]">
+                      Brilliant round center diamond
+                    </li>
+                    <li class="text-[13px] text-[#b07d5c]">
+                      Modern and sophisticated appearance
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Horizontal divider on mobile only -->
+                <hr class="border-[#ede8e2] md:hidden" />
+
+                <!-- Right — Ideal For -->
+                <div class="flex flex-col gap-3 md:pl-6">
+                  <p class="text-[13.5px] font-semibold text-[#2c2820]">
+                    Ideal For
+                  </p>
+                  <ul class="flex flex-col gap-2">
+                    <li class="text-[13px] text-[#b07d5c]">
+                      Engagement or promise rings
+                    </li>
+                    <li class="text-[13px] text-[#b07d5c]">
+                      Luxury everyday wear
+                    </li>
+                    <li class="text-[13px] text-[#b07d5c]">
+                      Fashion jewelry collections
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- End Accordions -->
+
+      <!-- CTA Buttons — unchanged -->
+      <div class="flex gap-3 mt-auto pt-2">
+        <button
+          onclick="handleBuyNow()"
+          class="flex-1 h-[58px] bg-[#161414] text-white rounded-xl text-[20px] font-[400] hover:bg-[#5a524a] transition-colors"
+        >
+          Buy Now
+        </button>
+        <button
+          onclick="handleAddToCart()"
+          id="cartBtn"
+          class="flex-1 h-[58px] border-2 border-[#2c2820] text-[#2c2820] rounded-xl text-[20px] font-[400] hover:bg-[#2c2820] hover:text-white transition-all flex items-center justify-center gap-2"
+        >
+          <i class="fa fa-cart-shopping text-[20px]"></i> Add to Cart
+        </button>
+      </div>
+    </div>
+    <!-- ════ END RIGHT ════ -->
+  </div>
+</section>

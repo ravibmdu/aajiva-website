@@ -1,0 +1,657 @@
+<style>
+  /* Price range slider */
+  .price-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, #2c2820 0%, #2c2820 60%, #ddd5c8 60%, #ddd5c8 100%);
+    border-radius: 2px;
+    outline: none;
+  }
+  .price-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #2c2820;
+    cursor: pointer;
+  }
+  .price-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #2c2820;
+    cursor: pointer;
+    border: none;
+  }
+
+  /* Filter accordion */
+  .filter-body { overflow: hidden; transition: max-height 0.3s ease; }
+
+  /* Product card image zoom */
+  .prod-img-wrap { overflow: hidden; }
+  .prod-img-wrap img { transition: transform 0.35s ease; }
+  .prod-img-wrap:hover img { transform: scale(1.05); }
+
+  /* Mobile filter overlay */
+  .filter-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(44,40,32,0.45);
+    z-index: 998;
+    backdrop-filter: blur(2px);
+  }
+  .filter-overlay.open { display: block; }
+  .filter-drawer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 280px;
+    height: 100vh;
+    background: #fff;
+    z-index: 999;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  .filter-drawer.open { transform: translateX(0); }
+
+  /* ── Accordion: body hidden by default ── */
+  .filter-section-body {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease;
+  }
+  .filter-section-body.open {
+    max-height: 500px;
+  }
+
+  /* Chevron rotation when open */
+  .filter-section-header .filter-chevron {
+    transition: transform 0.3s ease;
+  }
+  .filter-section-header.open .filter-chevron {
+    transform: rotate(180deg);
+  }
+</style>
+
+
+<!-- ══ MOBILE FILTER OVERLAY ══ -->
+<div class="filter-overlay" id="filterOverlay" onclick="closeFilter()"></div>
+
+<!-- ══ MOBILE FILTER DRAWER ══ -->
+<div class="filter-drawer" id="filterDrawer">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-[#ede8e2]">
+    <span class="font-bold text-[15px] text-[#2c2820]">Filters</span>
+    <button onclick="closeFilter()" class="text-[#5a524a] text-[18px]">
+      <i class="fa fa-times"></i>
+    </button>
+  </div>
+  <div id="mobileFilterContent" class="p-5"></div>
+</div>
+
+
+<section class="w-full bg-white">
+  <!-- hero image -->
+  <div class="relative h-[300px] md:h-[500px] lg:h-[600px]">
+    <!-- Background Image -->
+    <img 
+      src="../../assets/collection-images/heroImg.jpg"
+      class="absolute scale-10 inset-0 w-full h-full object-cover"
+      alt="bg"
+    >
+
+    <!-- Overlay (dark layer for readability) -->
+    <div class="absolute inset-0 bg-white/20"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 flex items-center justify-center h-full text-center px-4">
+      <div>
+        <p class="text-[#0B0909] text-sm md:text-lg lg:text-[48px] font-[500] font-['OFL_Sorts_Mill_Goudy_TT'] mb-3 lg:mb-10">
+          NEW BRAND COLLECTION 
+        </p>
+        <p class="text-[#0B0909] text-xs md:text-base lg:text-[32px] font-[400] font-['Nunito_Sans'] mb-2 lg:mb-6">
+          Elegant and Modern Set
+        </p>
+        <button class="bg-[#0B0909] text-white text-xs lg:text-[20px] px-3 py-1 lg:px-6 lg:py-4  rounded-lg lg:font-medium">
+          Shop Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-[80%] lg:w-[90%] mx-auto">
+    <div class="w-full text-center pt-2 pb-2 lg:pb-4">
+      <p class="text-[#1A1111] lg:text-[40px] font-[700] font-['Nunito_Sans']">Luxury Jewelry</p>
+    </div>
+    <div class="flex gap-5 lg:gap-20 w-full pb-5">
+      <div class="w-1/2 border-b border-2 border-black"></div>
+      <div class="w-1/2 border-b border-2 border-black"></div>
+    </div>
+  </div>
+
+  <div class="flex lg:py-5">
+
+    <!-- ════ SIDEBAR ════ -->
+    <aside class="hidden lg:flex flex-col w-[250px] flex-shrink-0 px-5 py-6 gap-4 h-auto sticky self-start overflow-y-auto">
+
+      <!-- ── Categories ── -->
+      <div>
+        <div class="filter-section-header flex items-center justify-between mb-0 cursor-pointer select-none" onclick="toggleFilterSection(this)">
+          <span class="text-[14px] text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#000000]">Categories</span>
+          <i class="fa fa-chevron-down filter-chevron text-[11px] text-[#9b8b7e]"></i>
+        </div>
+        <div class="filter-section-body border-b-2 pb-3 border-gray-300">
+          <ul class="flex flex-col gap-2.5 pt-3">
+            <li><a href="#" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans'] hover:font-semibold transition-all">Rings</a></li>
+            <li><a href="#" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans'] hover:font-semibold transition-all">Earrings</a></li>
+            <li><a href="#" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans'] hover:font-semibold transition-all">Necklaces</a></li>
+            <li><a href="#" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans'] hover:font-semibold transition-all">Ankles</a></li>
+            <li><a href="#" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans'] hover:font-semibold transition-all">Pendants</a></li>
+            <li><a href="#" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans'] hover:font-semibold transition-all">Chains</a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- ── Gender ── -->
+      <div>
+        <div class="filter-section-header flex items-center justify-between mb-0 cursor-pointer select-none" onclick="toggleFilterSection(this)">
+          <span class="text-[14px] text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#000000]">Gender</span>
+          <i class="fa fa-chevron-down filter-chevron text-[11px] text-[#9b8b7e]"></i>
+        </div>
+        <div class="filter-section-body  border-b-2 pb-3 border-gray-300">
+          <div class="flex flex-col gap-2.5 pt-3">
+            <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="g1" checked /><label class="pl-2" for="g1">Men's Jewelry</label></div>
+            <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="g2" checked /><label class="pl-2" for="g2">Women's Jewelry</label></div>
+            <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="g3" checked /><label class="pl-2" for="g3">Unisex</label></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Metals ── -->
+      <div>
+        <div class="filter-section-header flex items-center justify-between mb-0 cursor-pointer select-none" onclick="toggleFilterSection(this)">
+          <span class="text-[14px] text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#000000]">Metals</span>
+          <i class="fa fa-chevron-down filter-chevron text-[11px] text-[#9b8b7e]"></i>
+        </div>
+        <div class="filter-section-body  border-b-2 pb-3 border-gray-300">
+          <div class="pt-3">
+            <!-- Gold sub-section -->
+            <p class="text-[13px] font-bold text-[#2c2820] mb-2">Gold</p>
+            <div class="flex flex-col gap-2.5 mb-3">
+              <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="m1" checked /><label class="pl-2" for="m1">Yellow Gold</label></div>
+              <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="m2" checked /><label class="pl-2" for="m2">Rose Gold</label></div>
+              <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="m3" checked /><label class="pl-2" for="m3">White Gold</label></div>
+            </div>
+
+            <!-- Silver sub-section (nested accordion) -->
+            <div class="flex items-center justify-between cursor-pointer select-none" onclick="toggleSilver(this)">
+              <p class="text-[13px] font-bold text-[#2c2820]">Silver</p>
+              <i class="fa fa-chevron-down filter-chevron text-[11px] text-[#9b8b7e] transition-transform duration-300"></i>
+            </div>
+            <div class="filter-section-body" id="silverBody">
+              <div class="flex flex-col gap-2.5 pt-2">
+                <div><input type="checkbox" id="s1" /><label class="pl-2" for="s1">Sterling Silver</label></div>
+                <div><input type="checkbox" id="s2" /><label class="pl-2" for="s2">Pure Silver</label></div>
+                <div><input type="checkbox" id="s3" /><label class="pl-2" for="s3">Silver Plated</label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Price ── -->
+      <div>
+        <div class="filter-section-header flex items-center justify-between mb-0 cursor-pointer select-none" onclick="toggleFilterSection(this)">
+          <span class="text-[14px] text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#000000]">Price</span>
+          <i class="fa fa-chevron-down filter-chevron text-[11px] text-[#9b8b7e]"></i>
+        </div>
+        <div class="filter-section-body">
+          <div class="pt-3">
+            <input type="range" class="price-slider" min="1000" max="10000" value="6000" />
+            <p class="text-[12px] text-[#5a524a] mt-2">₹1000 - ₹10000+</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Occasion ── -->
+      <div>
+        <div class="filter-section-header flex items-center justify-between mb-0 cursor-pointer select-none" onclick="toggleFilterSection(this)">
+          <span class="text-[14px] text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#000000]">Occasion</span>
+          <i class="fa fa-chevron-down filter-chevron text-[11px] text-[#9b8b7e]"></i>
+        </div>
+        <div class="filter-section-body">
+          <div class="flex flex-col gap-2.5 pt-3">
+            <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="o1" checked /><label class="pl-2" for="o1">Wedding</label></div>
+            <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="o2" checked /><label class="pl-2" for="o2">Engagement</label></div>
+            <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="o3" checked /><label class="pl-2" for="o3">Birthday</label></div>
+            <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="o4" checked /><label class="pl-2" for="o4">Mother's Day</label></div>
+            <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="o5" checked /><label class="pl-2" for="o5">Christmas</label></div>
+            <div><input type="checkbox" class="text-[15px] text-[#000000] font-[400] font-['Nunito Sans']" id="o6" checked /><label class="pl-2" for="o6">Valentine's Day</label></div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ════ RIGHT — Product Grid ════ -->
+    <div class="flex-1 px-4 lg:px-6 py-5">
+
+      <!-- Mobile top bar -->
+      <div class="flex items-center justify-between mb-4 lg:hidden">
+        <p class="text-[13px] text-[#5a524a]">Showing 9 results</p>
+        <button onclick="openFilter()"
+          class="flex items-center gap-2 px-4 py-2 border border-[#ede8e2] rounded-lg text-[13px] font-semibold text-[#2c2820] hover:bg-[#f7f3ee] transition-colors">
+          <i class="fa fa-sliders text-[13px]"></i> Filters
+        </button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 lg:gap-5">
+
+        <!-- Card 1 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card1.jpg" alt="Rosy Refresh" class="w-full h-full object-cover scale-150 rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card2.jpg" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card3.jpg" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card4.jpg" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card5.jpg" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card6.jpg" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card7.jpg" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card8.jpg" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card9.jpg" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  
+  </div>
+
+  <div class="relative h-[178px] md:h-[180px] lg:h-[200px] lg:my-5">
+    <!-- Background Image -->
+    <img 
+      src="../../assets/collection-images/bannerImg.jpg"
+      class="absolute scale-10 inset-0 w-full h-full object-cover"
+      alt="bg"
+    >
+
+    <!-- Overlay (dark layer for readability) -->
+    <div class="absolute inset-0 bg-white/20"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 flex items-center justify-center h-full text-center px-4">
+      <div>
+        <p class="text-[#0B0909] text-sm md:text-lg lg:text-[48px] font-[500] font-['OFL_Sorts_Mill_Goudy_TT'] mb-3 lg:mb-10">
+          Sign Up
+        </p>
+        <p class="text-[#0B0909] text-xs md:text-base lg:text-[32px] font-[400] font-['Nunito_Sans'] mb-2 lg:mb-6">
+          For an exciting welcome offer.
+        </p>
+        <button class="bg-[#0B0909] text-white text-xs lg:text-[20px] px-3 py-1 lg:px-6 lg:py-4  rounded-lg lg:font-medium">
+          Shop Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex lg:py-5">
+    <!-- ════ SIDEBAR ════ -->
+    <aside class="hidden lg:flex flex-col w-[250px] flex-shrink-0 px-5 py-6 gap-4 h-auto sticky self-start overflow-y-auto"></aside>
+
+    <!-- ════ RIGHT — Product Grid ════ -->
+    <div class="flex-1 px-4 lg:px-6 py-5">
+
+      <!-- Mobile top bar -->
+      <div class="flex items-center justify-between mb-4 lg:hidden">
+        <p class="text-[13px] text-[#5a524a]">Showing 9 results</p>
+        <button onclick="openFilter()"
+          class="flex items-center gap-2 px-4 py-2 border border-[#ede8e2] rounded-lg text-[13px] font-semibold text-[#2c2820] hover:bg-[#f7f3ee] transition-colors">
+          <i class="fa fa-sliders text-[13px]"></i> Filters
+        </button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 lg:gap-5">
+
+        <!-- Card 10 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card10.jpg" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card11.png" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card12.png" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 13 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card13.png" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 14 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card14.png" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 15 -->
+        <div class="flex flex-col gap-1 lg:gap-2">
+          <div class="prod-img-wrap w-full rounded-xl bg-[#f0ece6]" style="aspect-ratio:1/1">
+            <img src="../../assets/collection-images/card15.jpg" alt="Rosy Refresh" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <p class="text-[13px] font-[400] lg:lg:px-2 font-['Nunito Sans'] lg:text-[15px] text-[#1A1111]">Rosy Refresh</p>
+          <div class="flex justify-between lg:lg:px-2 items-center gap-2 flex-wrap">
+            <div>
+              <span class="text-[12px] lg:text-[20px] font-[400] font-['Nunito Sans'] font-bold text-[#2c2820]">₹399</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] text-[#838383] line-through">₹199</span>
+              <span class="text-[10px] lg:text-[15px] font-[600] font-['Nunito Sans'] text-red-500 font-semibold">(₹ 10% Off)</span>
+            </div>
+            <div class="flex items-center lg:gap-10 gap-3 md:gap-8">
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-red-500 transition-colors"><i class="fa-regular fa-heart text-[15px]"></i></button>
+              <button class="text-[#9b8b7e] text-sm lg:text-lg hover:text-[#2c2820] transition-colors"><i class="fa-solid fa-bag-shopping text-[15px]"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  
+  </div>
+
+  <div class="w-full px-4 py-8">
+
+  <!-- Heading -->
+  <p class="text-center text-[15px] lg:text-[32px] font-[600] font-['Nunito_Sans'] text-[#000000] mb-6">
+    Explore  More Timeless Designs
+  </p>
+
+  <!-- 2x2 Grid -->
+  <div class="grid grid-cols-2 gap-3 lg:gap-4 max-w-[700px] mx-auto">
+
+    <!-- Card 1 — Rings -->
+    <div class="flex items-center gap-3 lg:gap-4 bg-[#F4F4F4] rounded-2xl px-4 py-3 cursor-pointer hover:shadow-md transition-shadow">
+      <div class="w-[64px] h-[64px] lg:w-[80px] lg:h-[80px] rounded-full overflow-hidden flex-shrink-0 bg-[#e8e4de]">
+        <img
+          src="../../assets/collection-images/box1.jpg"
+          alt="Rings"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <span class="text-[14px] lg:text-[32px] font-[600] font-['Nunito_Sans'] text-[#000000] border-[#B7AEAE]">Rings</span>
+    </div>
+
+    <!-- Card 2 — Earrings -->
+    <div class="flex items-center gap-3 lg:gap-4 bg-[#F4F4F4] rounded-2xl px-4 py-3 cursor-pointer hover:shadow-md transition-shadow">
+      <div class="w-[64px] h-[64px] lg:w-[80px] lg:h-[80px] rounded-full overflow-hidden flex-shrink-0 bg-[#e8e4de]">
+        <img
+          src="../../assets/collection-images/box2.jpg"
+          alt="Rings"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <span class="text-[14px] lg:text-[32px] font-[600] font-['Nunito_Sans'] text-[#000000] border-[#B7AEAE]">Earrings</span>
+    </div>
+
+    <!-- Card 3 — Bracelets -->
+    <div class="flex items-center gap-3 lg:gap-4 bg-[#F4F4F4] rounded-2xl px-4 py-3 cursor-pointer hover:shadow-md transition-shadow">
+      <div class="w-[64px] h-[64px] lg:w-[80px] lg:h-[80px] rounded-full overflow-hidden flex-shrink-0 bg-[#e8e4de]">
+        <img
+          src="../../assets/collection-images/box3.jpg"
+          alt="Rings"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <span class="text-[14px] lg:text-[32px] font-[600] font-['Nunito_Sans'] text-[#000000] border-[#B7AEAE]">Bracelets</span>
+    </div>
+
+    <!-- Card 4 — Necklaces -->
+    <div class="flex items-center gap-3 lg:gap-4 bg-[#F4F4F4] rounded-2xl px-4 py-3 cursor-pointer hover:shadow-md transition-shadow">
+      <div class="w-[64px] h-[64px] lg:w-[80px] lg:h-[80px] rounded-full overflow-hidden flex-shrink-0 bg-[#e8e4de]">
+        <img
+          src="../../assets/collection-images/box4.jpg"
+          alt="Rings"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <span class="text-[14px] lg:text-[32px] font-[600] font-['Nunito_Sans'] text-[#000000] border-[#B7AEAE]">Necklaces</span>
+    </div>
+
+  </div>
+
+</div>
+  
+
+</section>
